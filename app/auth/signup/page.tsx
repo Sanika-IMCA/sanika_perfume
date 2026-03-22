@@ -5,7 +5,7 @@ import type React from "react"
 import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { createClient } from "@/lib/supabase/client"
+
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 
@@ -42,26 +42,32 @@ export default function Signup() {
       return
     }
 
-    const supabase = createClient()
-    const { error } = await supabase.auth.signUp({
-      email: formData.email,
-      password: formData.password,
-      options: {
-        data: {
-          full_name: formData.name,
+    try {
+      const res = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
         },
-      },
-    })
-
-    if (error) {
-      setError(error.message)
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          password: formData.password,
+        }),
+      })
+      
+      const data = await res.json()
+      
+      if (!res.ok) {
+        setError(data.error || 'Signup failed')
+        setLoading(false)
+        return
+      }
+      
+      router.push("/profile")
+    } catch (err) {
+      setError("An unexpected error occurred")
       setLoading(false)
-      return
     }
-
-    // Usually requires email confirmation, but we'll redirect to login or profile
-    // depending on their Supabase project settings.
-    router.push("/profile")
   }
 
   return (

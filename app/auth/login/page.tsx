@@ -5,7 +5,7 @@ import type React from "react"
 import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { createClient } from "@/lib/supabase/client"
+
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 
@@ -27,20 +27,29 @@ export default function Login() {
       return
     }
 
-    const supabase = createClient()
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    })
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password }),
+      })
 
-    if (error) {
-      setError(error.message)
+      const data = await res.json()
+
+      if (!res.ok) {
+        setError(data.error || 'Login failed')
+        setLoading(false)
+        return
+      }
+
+      router.push("/profile")
+      // Keep loading true so it doesn't flash back to "Sign In" before the redirect completes
+    } catch (err) {
+      setError("An unexpected error occurred")
       setLoading(false)
-      return
     }
-
-    router.push("/profile")
-    // Keep loading true so it doesn't flash back to "Sign In" before the redirect completes
   }
 
   return (

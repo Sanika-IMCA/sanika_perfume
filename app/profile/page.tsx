@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { createClient } from "@/lib/supabase/client"
+
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import { LogOut, Edit2, Heart, ShoppingBag } from "lucide-react"
@@ -15,35 +15,38 @@ export default function Profile() {
   const [isEditing, setIsEditing] = useState(false)
   const [editData, setEditData] = useState({ name: "", email: "" })
 
-  const supabase = createClient()
-
   useEffect(() => {
-    async function getUser() {
-      const { data: { user } } = await supabase.auth.getUser()
-      if (user) {
-        setUser(user)
-        setEditData({
-          name: user.user_metadata?.full_name || "",
-          email: user.email || ""
-        })
-      }
+    async function getUserData() {
+      try {
+        const res = await fetch('/api/auth/me')
+        const data = await res.json()
+        if (data.user) {
+          setUser(data.user)
+          setEditData({
+            name: data.user.full_name || "",
+            email: data.user.email || ""
+          })
+        }
+      } catch (e) {}
       setLoading(false)
     }
-    getUser()
+    getUserData()
   }, [])
 
   const handleLogout = async () => {
-    await supabase.auth.signOut()
+    await fetch('/api/auth/logout', { method: 'POST' })
     router.push("/auth/login")
   }
 
   const handleSaveProfile = async () => {
     if (editData.name) {
-      const { error } = await supabase.auth.updateUser({
-        data: { full_name: editData.name }
+      const res = await fetch('/api/auth/me', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ full_name: editData.name })
       })
-      if (!error) {
-        setUser({ ...user, user_metadata: { ...user?.user_metadata, full_name: editData.name } })
+      if (res.ok) {
+        setUser({ ...user, full_name: editData.name })
         setIsEditing(false)
       }
     }
@@ -170,7 +173,7 @@ export default function Profile() {
                   <div className="space-y-4">
                     <div>
                       <p className="font-body text-sm text-muted-foreground">Name</p>
-                      <p className="font-display text-lg font-semibold text-foreground">{user.user_metadata?.full_name || "N/A"}</p>
+                      <p className="font-display text-lg font-semibold text-foreground">{user.full_name || "N/A"}</p>
                     </div>
                     <div>
                       <p className="font-body text-sm text-muted-foreground">Email</p>

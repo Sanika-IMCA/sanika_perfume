@@ -4,7 +4,6 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Menu, X, ShoppingCart, Search, User } from "lucide-react"
 import { useCart } from "@/components/cart-provider"
-import { createClient } from "@/lib/supabase/client"
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -12,19 +11,16 @@ export default function Navbar() {
   const { cartCount } = useCart()
 
   useEffect(() => {
-    const supabase = createClient()
     async function checkUser() {
-      const { data: { user } } = await supabase.auth.getUser()
-      setUser(user)
+      try {
+        const res = await fetch('/api/auth/me')
+        const data = await res.json()
+        setUser(data.user)
+      } catch (e) {
+        setUser(null)
+      }
     }
     checkUser()
-
-    // Optionally set up a listener for auth state changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user || null)
-    })
-
-    return () => subscription.unsubscribe()
   }, [])
 
   return (
