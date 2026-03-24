@@ -4,7 +4,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           <div>
-            <h3 className="font-display text-lg font-bold mb-4">Lumière</h3>
+            <h3 className="font-display text-lg font-bold mb-4">A24</h3>
             <p className="font-body text-sm opacity-80">Luxury fragrances for the discerning individual.</p>
           </div>
           <div>
@@ -69,7 +69,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-secondary-foreground/20 pt-8 text-center text-sm font-body">
-          <p>&copy; 2025 Lumière Fragrances. All rights reserved.</p>
+          <p>&copy; 2025 A24 Perfumes. All rights reserved.</p>
         </div>
       </div>
     </footer>

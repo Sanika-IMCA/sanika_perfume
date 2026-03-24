@@ -41,7 +41,7 @@ export default function AIChat() {
       return "Our fragrances range from $155-$210. All feature premium ingredients and beautiful packaging."
     }
     if (lowerMessage.includes("hi") || lowerMessage.includes("hello")) {
-      return "Hi there! Welcome to Lumière. How can I help you today?"
+      return "Hi there! Welcome to A24. How can I help you today?"
     }
     return "That's a great question! Visit our chat page for more detailed assistance. 💬"
   }
@@ -92,9 +92,8 @@ export default function AIChat() {
             {messages.map((msg) => (
               <div key={msg.id} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                 <div
-                  className={`max-w-xs px-3 py-2 rounded-lg text-sm font-body ${
-                    msg.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
-                  }`}
+                  className={`max-w-xs px-3 py-2 rounded-lg text-sm font-body ${msg.role === "user" ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
+                    }`}
                 >
                   {msg.content}
                 </div>

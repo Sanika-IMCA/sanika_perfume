@@ -4,32 +4,25 @@ import { useCart } from "@/components/cart-provider"
 
 const products = [
   {
-    id: 1,
-    name: "Midnight Elegance",
-    price: 185,
-    image: "/luxury-perfume-bottle-midnight-blue.jpg",
-    notes: "Vanilla, Musk, Sandalwood",
+    id: 5,
+    name: "XM",
+    price: 350,
+    image: "/xm.jpg",
+    notes: "Lemon, Lavender, Tobacco",
   },
   {
-    id: 2,
-    name: "Rose Garden",
-    price: 165,
-    image: "/luxury-perfume-bottle-rose-gold.jpg",
-    notes: "Rose, Peony, Amber",
+    id: 6,
+    name: "RATI",
+    price: 399,
+    image: "/rati.jpg",
+    notes: "Peach, Rose, Sandalwood",
   },
   {
-    id: 3,
-    name: "Ocean Breeze",
-    price: 175,
-    image: "/luxury-perfume-bottle-aqua-blue.jpg",
-    notes: "Citrus, Aquatic, Cedar",
-  },
-  {
-    id: 4,
-    name: "Golden Hour",
-    price: 195,
-    image: "/luxury-perfume-bottle-golden-yellow.jpg",
-    notes: "Bergamot, Jasmine, Vetiver",
+    id: 7,
+    name: "CR 7",
+    price: 450,
+    image: "/cr7.jpg",
+    notes: "Lavender, Cinnamon, Vanilla",
   },
 ]
 

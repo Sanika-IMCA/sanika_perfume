@@ -20,7 +20,7 @@ export default function ChatPage() {
       id: "1",
       role: "assistant",
       content:
-        "Welcome to Lumière! I'm your personal fragrance consultant. I can help you find the perfect scent, answer questions about our collections, and provide fragrance recommendations. What can I help you with today?",
+        "Welcome to A24! I'm your personal fragrance consultant. I can help you find the perfect scent, answer questions about our collections, and provide fragrance recommendations. What can I help you with today?",
       timestamp: new Date(),
     },
   ])
@@ -121,11 +121,10 @@ export default function ChatPage() {
             {messages.map((message) => (
               <div key={message.id} className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}>
                 <div
-                  className={`max-w-xl px-4 py-3 rounded-lg ${
-                    message.role === "user"
+                  className={`max-w-xl px-4 py-3 rounded-lg ${message.role === "user"
                       ? "bg-accent text-accent-foreground rounded-br-none"
                       : "bg-muted text-foreground rounded-bl-none"
-                  }`}
+                    }`}
                 >
                   <p className="font-body text-sm leading-relaxed">{message.content}</p>
                   <p className="font-body text-xs opacity-70 mt-1">

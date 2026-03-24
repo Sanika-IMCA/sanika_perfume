@@ -19,84 +19,34 @@ interface Product {
 
 const allProducts: Product[] = [
   {
-    id: 1,
-    name: "Midnight Elegance",
-    price: 185,
-    image: "/luxury-perfume-bottle-midnight-blue.jpg",
-    notes: "Vanilla, Musk, Sandalwood",
-    category: "Oriental",
-    rating: 4.8,
-    reviews: 124,
+    id: 9,
+    name: "XM",
+    price: 350,
+    image: "/xm.jpg",
+    notes: "Lemon, Lavender, Tobacco",
+    category: "Woody",
+    rating: 4.9,
+    reviews: 12,
   },
   {
-    id: 2,
-    name: "Rose Garden",
-    price: 165,
-    image: "/luxury-perfume-bottle-rose-gold.jpg",
-    notes: "Rose, Peony, Amber",
+    id: 10,
+    name: "RATI",
+    price: 399,
+    image: "/rati.jpg",
+    notes: "Peach, Rose, Sandalwood",
     category: "Floral",
-    rating: 4.9,
-    reviews: 156,
+    rating: 4.8,
+    reviews: 24,
   },
   {
-    id: 3,
-    name: "Ocean Breeze",
-    price: 175,
-    image: "/luxury-perfume-bottle-aqua-blue.jpg",
-    notes: "Citrus, Aquatic, Cedar",
-    category: "Fresh",
-    rating: 4.7,
-    reviews: 98,
-  },
-  {
-    id: 4,
-    name: "Golden Hour",
-    price: 195,
-    image: "/luxury-perfume-bottle-golden-yellow.jpg",
-    notes: "Bergamot, Jasmine, Vetiver",
-    category: "Citrus",
-    rating: 4.9,
-    reviews: 142,
-  },
-  {
-    id: 5,
-    name: "Velvet Dreams",
-    price: 210,
-    image: "/luxury-perfume-bottle-midnight-blue.jpg",
-    notes: "Oud, Rose, Musk",
+    id: 11,
+    name: "CR 7",
+    price: 450,
+    image: "/cr7.jpg",
+    notes: "Lavender, Cinnamon, Vanilla",
     category: "Oriental",
     rating: 5.0,
-    reviews: 89,
-  },
-  {
-    id: 6,
-    name: "Citrus Sunrise",
-    price: 155,
-    image: "/luxury-perfume-bottle-golden-yellow.jpg",
-    notes: "Lemon, Neroli, Geranium",
-    category: "Citrus",
-    rating: 4.6,
-    reviews: 67,
-  },
-  {
-    id: 7,
-    name: "Forest Echo",
-    price: 170,
-    image: "/luxury-perfume-bottle-aqua-blue.jpg",
-    notes: "Cedarwood, Fir, Moss",
-    category: "Woody",
-    rating: 4.8,
-    reviews: 112,
-  },
-  {
-    id: 8,
-    name: "Orchid Paradise",
-    price: 180,
-    image: "/luxury-perfume-bottle-rose-gold.jpg",
-    notes: "Orchid, Ylang Ylang, Coconut",
-    category: "Floral",
-    rating: 4.7,
-    reviews: 135,
+    reviews: 56,
   },
 ]
 
@@ -141,8 +91,8 @@ export default function Shop() {
                     <button
                       onClick={() => setSelectedCategory(null)}
                       className={`w-full text-left px-4 py-2 rounded font-body text-sm transition ${selectedCategory === null
-                          ? "bg-accent text-accent-foreground"
-                          : "text-foreground hover:bg-muted"
+                        ? "bg-accent text-accent-foreground"
+                        : "text-foreground hover:bg-muted"
                         }`}
                     >
                       All Fragrances
@@ -152,8 +102,8 @@ export default function Shop() {
                         key={cat}
                         onClick={() => setSelectedCategory(cat)}
                         className={`w-full text-left px-4 py-2 rounded font-body text-sm transition ${selectedCategory === cat
-                            ? "bg-accent text-accent-foreground"
-                            : "text-foreground hover:bg-muted"
+                          ? "bg-accent text-accent-foreground"
+                          : "text-foreground hover:bg-muted"
                           }`}
                       >
                         {cat}

@@ -8,7 +8,7 @@ const playfairDisplay = Playfair_Display({ subsets: ["latin"], variable: "--font
 const lora = Lora({ subsets: ["latin"], variable: "--font-body" })
 
 export const metadata: Metadata = {
-  title: "Lumière - Luxury Perfume Collection",
+  title: "A24 - Luxury Perfume Collection",
   description: "Discover exquisite fragrances crafted with premium ingredients",
   generator: "v0.app",
   icons: {

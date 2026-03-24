@@ -19,31 +19,31 @@ interface Recommendation {
 export default function Recommendations() {
   const [userRecommendations, setUserRecommendations] = useState<Recommendation[]>([
     {
-      id: 1,
-      name: "Midnight Elegance",
-      price: 185,
-      image: "/luxury-perfume-bottle-midnight-blue.jpg",
-      notes: "Vanilla, Musk, Sandalwood",
-      reason: "Based on your viewing history of oriental fragrances",
-      category: "Oriental",
+      id: 4,
+      name: "XM",
+      price: 350,
+      image: "/xm.jpg",
+      notes: "Lemon, Lavender, Tobacco",
+      reason: "Based on your interest in woody and rich scents",
+      category: "Woody",
     },
     {
-      id: 2,
-      name: "Rose Garden",
-      price: 165,
-      image: "/luxury-perfume-bottle-rose-gold.jpg",
-      notes: "Rose, Peony, Amber",
-      reason: "Similar customers loved this after viewing Midnight Elegance",
+      id: 5,
+      name: "RATI",
+      price: 399,
+      image: "/rati.jpg",
+      notes: "Peach, Rose, Sandalwood",
+      reason: "Trending this season among lovers of floral elegance",
       category: "Floral",
     },
     {
-      id: 3,
-      name: "Golden Hour",
-      price: 195,
-      image: "/luxury-perfume-bottle-golden-yellow.jpg",
-      notes: "Bergamot, Jasmine, Vetiver",
-      reason: "Trending this season among premium fragrance lovers",
-      category: "Citrus",
+      id: 6,
+      name: "CR 7",
+      price: 450,
+      image: "/cr7.jpg",
+      notes: "Lavender, Cinnamon, Vanilla",
+      reason: "Highly rated in the premium oriental category",
+      category: "Oriental",
     },
   ])
 
@@ -82,11 +82,10 @@ export default function Recommendations() {
                   </div>
                   <button
                     onClick={() => toggleFavorite(rec.id)}
-                    className={`absolute bottom-3 right-3 p-2 rounded-full transition ${
-                      favorited.includes(rec.id)
-                        ? "bg-destructive text-destructive-foreground"
-                        : "bg-white/80 text-foreground hover:bg-white"
-                    }`}
+                    className={`absolute bottom-3 right-3 p-2 rounded-full transition ${favorited.includes(rec.id)
+                      ? "bg-destructive text-destructive-foreground"
+                      : "bg-white/80 text-foreground hover:bg-white"
+                      }`}
                   >
                     <Heart size={18} fill={favorited.includes(rec.id) ? "currentColor" : "none"} />
                   </button>

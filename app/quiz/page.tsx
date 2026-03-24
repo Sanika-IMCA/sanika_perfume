@@ -80,58 +80,31 @@ interface Recommendation {
 
 const allRecommendations: Recommendation[] = [
   {
-    id: 1,
-    name: "Midnight Elegance",
-    price: 185,
-    image: "/luxury-perfume-bottle-midnight-blue.jpg",
-    notes: "Vanilla, Musk, Sandalwood",
-    matchPercentage: 95,
-    reason: "Perfect match for warm, bold fragrances with vanilla notes",
+    id: 7,
+    name: "XM",
+    price: 350,
+    image: "/xm.jpg",
+    notes: "Lemon, Lavender, Tobacco",
+    matchPercentage: 80,
+    reason: "A mature, rich woody profile perfect for bold statements",
   },
   {
-    id: 2,
-    name: "Rose Garden",
-    price: 165,
-    image: "/luxury-perfume-bottle-rose-gold.jpg",
-    notes: "Rose, Peony, Amber",
-    matchPercentage: 88,
-    reason: "Your love for floral scents matches this collection perfectly",
-  },
-  {
-    id: 3,
-    name: "Ocean Breeze",
-    price: 175,
-    image: "/luxury-perfume-bottle-aqua-blue.jpg",
-    notes: "Citrus, Aquatic, Cedar",
+    id: 8,
+    name: "RATI",
+    price: 399,
+    image: "/rati.jpg",
+    notes: "Peach, Rose, Sandalwood",
     matchPercentage: 85,
-    reason: "Fresh citrus profile ideal for daytime wear",
+    reason: "A luxurious floral that exudes elegance",
   },
   {
-    id: 4,
-    name: "Golden Hour",
-    price: 195,
-    image: "/luxury-perfume-bottle-golden-yellow.jpg",
-    notes: "Bergamot, Jasmine, Vetiver",
-    matchPercentage: 82,
-    reason: "Sophisticated blend perfect for evening occasions",
-  },
-  {
-    id: 5,
-    name: "Velvet Dreams",
-    price: 210,
-    image: "/luxury-perfume-bottle-midnight-blue.jpg",
-    notes: "Oud, Rose, Musk",
-    matchPercentage: 78,
-    reason: "Luxurious oriental scent for special occasions",
-  },
-  {
-    id: 6,
-    name: "Forest Echo",
-    price: 170,
-    image: "/luxury-perfume-bottle-aqua-blue.jpg",
-    notes: "Cedarwood, Fir, Moss",
-    matchPercentage: 75,
-    reason: "Woody notes create a sophisticated, earthy profile",
+    id: 9,
+    name: "CR 7",
+    price: 450,
+    image: "/cr7.jpg",
+    notes: "Lavender, Cinnamon, Vanilla",
+    matchPercentage: 90,
+    reason: "A top-tier oriental blend with a warm, spicy finish",
   },
 ]
 
@@ -238,11 +211,10 @@ export default function Quiz() {
                     <button
                       key={option.value}
                       onClick={() => handleAnswer(option.value)}
-                      className={`w-full p-4 text-left rounded-lg border-2 transition font-body ${
-                        selectedAnswer === option.value
-                          ? "border-accent bg-accent/10 text-foreground"
-                          : "border-border bg-background hover:border-accent/50"
-                      }`}
+                      className={`w-full p-4 text-left rounded-lg border-2 transition font-body ${selectedAnswer === option.value
+                        ? "border-accent bg-accent/10 text-foreground"
+                        : "border-border bg-background hover:border-accent/50"
+                        }`}
                     >
                       <div className="flex items-center justify-between">
                         <span>{option.text}</span>

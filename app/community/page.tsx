@@ -51,7 +51,7 @@ const communityPosts: Post[] = [
     avatar: "/male-avatar.png",
     title: "Question: Best fragrance for first date?",
     content:
-      "Planning a first date and want to make a good impression. I prefer fresh scents but not too overpowering. Any recommendations from the Lumière collection?",
+      "Planning a first date and want to make a good impression. I prefer fresh scents but not too overpowering. Any recommendations from the A24 collection?",
     category: "Discussion",
     likes: 156,
     comments: 42,
@@ -77,7 +77,7 @@ const communityPosts: Post[] = [
     avatar: "/male-avatar.png",
     title: "Collection Update: Rose Garden is now my go-to!",
     content:
-      "After years of trying different brands, I finally found my signature scent. Rose Garden from Lumière has everything - elegance, longevity, and a unique character. Worth every penny!",
+      "After years of trying different brands, I finally found my signature scent. RATI from A24 has everything - elegance, longevity, and a unique character. Worth every penny!",
     category: "Reviews",
     likes: 267,
     comments: 31,
@@ -183,18 +183,16 @@ export default function Community() {
           <div className="flex gap-4 border-b border-border mb-8">
             <button
               onClick={() => setActiveTab("posts")}
-              className={`px-4 py-3 font-body font-semibold border-b-2 transition ${
-                activeTab === "posts" ? "border-accent text-accent" : "border-transparent text-muted-foreground"
-              }`}
+              className={`px-4 py-3 font-body font-semibold border-b-2 transition ${activeTab === "posts" ? "border-accent text-accent" : "border-transparent text-muted-foreground"
+                }`}
             >
               <MessageSquare size={18} className="inline mr-2" />
               Discussion & Tips
             </button>
             <button
               onClick={() => setActiveTab("reviews")}
-              className={`px-4 py-3 font-body font-semibold border-b-2 transition ${
-                activeTab === "reviews" ? "border-accent text-accent" : "border-transparent text-muted-foreground"
-              }`}
+              className={`px-4 py-3 font-body font-semibold border-b-2 transition ${activeTab === "reviews" ? "border-accent text-accent" : "border-transparent text-muted-foreground"
+                }`}
             >
               <Heart size={18} className="inline mr-2" />
               Top Reviews
@@ -235,11 +233,10 @@ export default function Community() {
                   <div className="flex items-center gap-6 pt-4 border-t border-border">
                     <button
                       onClick={() => toggleLike(post.id)}
-                      className={`flex items-center gap-2 font-body text-sm transition ${
-                        likedPosts.includes(post.id)
+                      className={`flex items-center gap-2 font-body text-sm transition ${likedPosts.includes(post.id)
                           ? "text-destructive"
                           : "text-muted-foreground hover:text-destructive"
-                      }`}
+                        }`}
                     >
                       <Heart size={16} fill={likedPosts.includes(post.id) ? "currentColor" : "none"} />
                       {post.likes + (likedPosts.includes(post.id) ? 1 : 0)}

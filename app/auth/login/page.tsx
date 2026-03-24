@@ -59,7 +59,7 @@ export default function Login() {
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
             <h1 className="font-display text-4xl font-bold text-foreground mb-2">Welcome Back</h1>
-            <p className="font-body text-muted-foreground">Sign in to your Lumière account</p>
+            <p className="font-body text-muted-foreground">Sign in to your A24 account</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-5 bg-card border border-border rounded-lg p-8">

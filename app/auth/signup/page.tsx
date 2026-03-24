@@ -54,15 +54,15 @@ export default function Signup() {
           password: formData.password,
         }),
       })
-      
+
       const data = await res.json()
-      
+
       if (!res.ok) {
         setError(data.error || 'Signup failed')
         setLoading(false)
         return
       }
-      
+
       router.push("/profile")
     } catch (err) {
       setError("An unexpected error occurred")
@@ -76,7 +76,7 @@ export default function Signup() {
       <div className="pt-24 pb-20 px-4 sm:px-6 lg:px-8 bg-background min-h-screen flex items-center justify-center">
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <h1 className="font-display text-4xl font-bold text-foreground mb-2">Join Lumière</h1>
+            <h1 className="font-display text-4xl font-bold text-foreground mb-2">Join A24</h1>
             <p className="font-body text-muted-foreground">Create your account to start shopping</p>
           </div>
 

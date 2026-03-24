@@ -29,7 +29,7 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center">
-            <span className="font-display text-2xl font-bold text-foreground">Lumière</span>
+            <span className="font-display text-2xl font-bold text-foreground">A24</span>
           </Link>
 
           {/* Desktop Navigation */}
