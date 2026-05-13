@@ -14,24 +14,59 @@ export default function Cart() {
   const handleCheckout = async () => {
     try {
       setIsCheckingOut(true)
+      
+      let user = null
+      try {
+        const res = await fetch('/api/auth/me')
+        const data = await res.json()
+        user = data.user
+      } catch (e) {}
+
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ items: cartItems }),
+        body: JSON.stringify({ items: cartItems, user }),
       })
 
       if (!response.ok) {
         throw new Error("Checkout failed")
       }
 
-      const { url } = await response.json()
-      window.location.href = url
+      const data = await response.json()
+
+      // Create a hidden form and submit it to PayU
+      const form = document.createElement("form")
+      form.setAttribute("method", "post")
+      form.setAttribute("action", "https://test.payu.in/_payment") // Use production URL 'https://secure.payu.in/_payment' for live
+      
+      const fields: Record<string, string> = {
+        key: data.key,
+        txnid: data.txnid,
+        amount: data.amount,
+        productinfo: data.productinfo,
+        firstname: data.firstname,
+        email: data.email,
+        phone: data.phone,
+        surl: data.surl,
+        furl: data.furl,
+        hash: data.hash,
+      }
+
+      for (const key in fields) {
+        const hiddenField = document.createElement("input")
+        hiddenField.setAttribute("type", "hidden")
+        hiddenField.setAttribute("name", key)
+        hiddenField.setAttribute("value", fields[key])
+        form.appendChild(hiddenField)
+      }
+
+      document.body.appendChild(form)
+      form.submit()
     } catch (error) {
       console.error(error)
-      // Ideally show a toast here
-    } finally {
+      alert("Checkout failed. Please check your credentials and try again.")
       setIsCheckingOut(false)
     }
   }
@@ -69,7 +104,7 @@ export default function Cart() {
                 <div className="space-y-4">
                   {cartItems.map((item) => (
                     <div key={item.id} className="flex gap-6 p-6 bg-card border border-border rounded-lg">
-                      <div className="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-muted">
+                      <div className="w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-muted">
                         <img
                           src={item.image || "/placeholder.svg"}
                           alt={item.name}

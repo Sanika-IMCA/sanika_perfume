@@ -14,6 +14,12 @@ const UserSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  reset_token: {
+    type: String,
+  },
+  reset_token_expiry: {
+    type: Date,
+  },
 }, { timestamps: true });
 
 export default mongoose.models.User || mongoose.model('User', UserSchema);

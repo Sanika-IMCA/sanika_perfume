@@ -96,7 +96,7 @@ export default function Login() {
                 <input type="checkbox" className="w-4 h-4 rounded" />
                 <span className="text-foreground">Remember me</span>
               </label>
-              <Link href="#" className="text-accent hover:opacity-80">
+              <Link href="/auth/forgot-password" className="text-accent hover:opacity-80">
                 Forgot password?
               </Link>
             </div>

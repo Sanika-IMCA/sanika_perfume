@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import Link from "next/link"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
@@ -9,7 +10,6 @@ import { Users, MessageSquare, Heart, Share2, Plus } from "lucide-react"
 interface Post {
   id: number
   author: string
-  avatar: string
   title: string
   content: string
   category: string
@@ -22,7 +22,6 @@ interface Post {
 interface Review {
   id: number
   author: string
-  avatar: string
   productName: string
   rating: number
   title: string
@@ -34,8 +33,7 @@ interface Review {
 const communityPosts: Post[] = [
   {
     id: 1,
-    author: "Sarah M.",
-    avatar: "/diverse-female-avatar.png",
+    author: "Ishani Verma",
     title: "My Review: Midnight Elegance - A Game Changer!",
     content:
       "I've been wearing Midnight Elegance for two weeks now and I'm completely obsessed. The vanilla and musk blend beautifully and lasts all day. Highly recommend for anyone who loves warm, sophisticated scents!",
@@ -47,8 +45,7 @@ const communityPosts: Post[] = [
   },
   {
     id: 2,
-    author: "James K.",
-    avatar: "/male-avatar.png",
+    author: "Aarav Sharma",
     title: "Question: Best fragrance for first date?",
     content:
       "Planning a first date and want to make a good impression. I prefer fresh scents but not too overpowering. Any recommendations from the A24 collection?",
@@ -60,8 +57,7 @@ const communityPosts: Post[] = [
   },
   {
     id: 3,
-    author: "Emma R.",
-    avatar: "/diverse-female-avatar.png",
+    author: "Priya Patel",
     title: "Fragrance Layering Tips & Tricks",
     content:
       "Just discovered the art of fragrance layering! Combining Ocean Breeze with a light body lotion creates an amazing effect. Has anyone else tried this technique?",
@@ -73,8 +69,7 @@ const communityPosts: Post[] = [
   },
   {
     id: 4,
-    author: "Michael P.",
-    avatar: "/male-avatar.png",
+    author: "Rohan Mehta",
     title: "Collection Update: Rose Garden is now my go-to!",
     content:
       "After years of trying different brands, I finally found my signature scent. RATI from A24 has everything - elegance, longevity, and a unique character. Worth every penny!",
@@ -89,8 +84,7 @@ const communityPosts: Post[] = [
 const topReviews: Review[] = [
   {
     id: 1,
-    author: "Lisa T.",
-    avatar: "/diverse-female-avatar.png",
+    author: "Neha Gupta",
     productName: "Rose Garden",
     rating: 5,
     title: "Absolutely Stunning",
@@ -100,8 +94,7 @@ const topReviews: Review[] = [
   },
   {
     id: 2,
-    author: "David Chen",
-    avatar: "/male-avatar.png",
+    author: "Vikram Singh",
     productName: "Ocean Breeze",
     rating: 4,
     title: "Great for Hot Weather",
@@ -111,8 +104,7 @@ const topReviews: Review[] = [
   },
   {
     id: 3,
-    author: "Sophie L.",
-    avatar: "/diverse-female-avatar.png",
+    author: "Ananya Rao",
     productName: "Midnight Elegance",
     rating: 5,
     title: "My Signature Scent",
@@ -126,14 +118,64 @@ export default function Community() {
   const [posts, setPosts] = useState<Post[]>(communityPosts)
   const [likedPosts, setLikedPosts] = useState<number[]>([])
   const [activeTab, setActiveTab] = useState<"posts" | "reviews">("posts")
+  const [user, setUser] = useState<any>(null)
+  const [showNewPostForm, setShowNewPostForm] = useState(false)
+  const [newPostTitle, setNewPostTitle] = useState("")
+  const [newPostContent, setNewPostContent] = useState("")
+  const router = useRouter()
+
+  useEffect(() => {
+    async function checkUser() {
+      try {
+        const res = await fetch('/api/auth/me')
+        const data = await res.json()
+        setUser(data.user)
+      } catch (e) {
+        setUser(null)
+      }
+    }
+    checkUser()
+  }, [])
+
+  const handleAuthAction = (action: () => void) => {
+    if (!user) {
+      router.push('/auth/login')
+    } else {
+      action()
+    }
+  }
 
   const toggleLike = (postId: number) => {
-    setLikedPosts((prev) => {
-      if (prev.includes(postId)) {
-        return prev.filter((id) => id !== postId)
-      }
-      return [...prev, postId]
+    handleAuthAction(() => {
+      setLikedPosts((prev) => {
+        if (prev.includes(postId)) {
+          return prev.filter((id) => id !== postId)
+        }
+        return [...prev, postId]
+      })
     })
+  }
+
+  const handleCreatePost = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!newPostTitle || !newPostContent) return
+
+    const newPost: Post = {
+      id: Date.now(),
+      author: user?.full_name || "Anonymous User",
+      title: newPostTitle,
+      content: newPostContent,
+      category: "Discussion",
+      likes: 0,
+      comments: 0,
+      timestamp: "Just now",
+      liked: false,
+    }
+
+    setPosts([newPost, ...posts])
+    setNewPostTitle("")
+    setNewPostContent("")
+    setShowNewPostForm(false)
   }
 
   return (
@@ -152,31 +194,66 @@ export default function Community() {
             </p>
           </div>
 
-          {/* Stats */}
+          {/* Brand Pillars (Replacing fake volume stats) */}
           <div className="grid grid-cols-3 gap-4 mb-12">
             <div className="p-6 bg-card border border-border rounded-lg text-center">
-              <p className="font-display text-2xl font-bold text-accent mb-1">2.4K</p>
-              <p className="font-body text-sm text-muted-foreground">Community Members</p>
+              <p className="font-display text-lg font-bold text-accent mb-1">Authentic Reviews</p>
+              <p className="font-body text-sm text-muted-foreground">From verified customers</p>
             </div>
             <div className="p-6 bg-card border border-border rounded-lg text-center">
-              <p className="font-display text-2xl font-bold text-accent mb-1">1.8K</p>
-              <p className="font-body text-sm text-muted-foreground">Reviews & Posts</p>
+              <p className="font-display text-lg font-bold text-accent mb-1">Curated Scents</p>
+              <p className="font-body text-sm text-muted-foreground">Hand-picked luxury</p>
             </div>
             <div className="p-6 bg-card border border-border rounded-lg text-center">
-              <p className="font-display text-2xl font-bold text-accent mb-1">4.8★</p>
-              <p className="font-body text-sm text-muted-foreground">Average Rating</p>
+              <p className="font-display text-lg font-bold text-accent mb-1">Expert Advice</p>
+              <p className="font-body text-sm text-muted-foreground">Share fragrance tips</p>
             </div>
           </div>
 
-          {/* New Post Button */}
-          <div className="mb-8 flex justify-end">
-            <Link
-              href="#"
-              className="flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground rounded-lg hover:opacity-90 transition font-body"
-            >
-              <Plus size={18} />
-              New Post
-            </Link>
+          {/* New Post Section */}
+          <div className="mb-8 flex flex-col items-end">
+            {!showNewPostForm ? (
+              <button
+                onClick={() => handleAuthAction(() => setShowNewPostForm(true))}
+                className="flex items-center gap-2 px-6 py-3 bg-accent text-accent-foreground rounded-lg hover:opacity-90 transition font-body"
+              >
+                <Plus size={18} />
+                New Post
+              </button>
+            ) : (
+              <div className="w-full bg-card border border-border rounded-lg p-6 mb-4">
+                <form onSubmit={handleCreatePost}>
+                  <input
+                    type="text"
+                    placeholder="Post Title..."
+                    value={newPostTitle}
+                    onChange={(e) => setNewPostTitle(e.target.value)}
+                    className="w-full px-4 py-2 mb-4 bg-input border border-border rounded-lg font-body text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+                  />
+                  <textarea
+                    placeholder="What's on your mind?"
+                    value={newPostContent}
+                    onChange={(e) => setNewPostContent(e.target.value)}
+                    className="w-full px-4 py-2 mb-4 bg-input border border-border rounded-lg font-body text-foreground focus:outline-none focus:ring-2 focus:ring-accent min-h-[100px]"
+                  />
+                  <div className="flex justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setShowNewPostForm(false)}
+                      className="px-6 py-2 border border-border text-foreground rounded-lg hover:bg-muted transition font-body"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="px-6 py-2 bg-accent text-accent-foreground rounded-lg hover:opacity-90 transition font-body"
+                    >
+                      Post
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
           </div>
 
           {/* Tabs */}
@@ -210,11 +287,6 @@ export default function Community() {
                   {/* Header */}
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <img
-                        src={post.avatar || "/placeholder.svg"}
-                        alt={post.author}
-                        className="w-10 h-10 rounded-full bg-muted"
-                      />
                       <div>
                         <p className="font-display font-semibold text-foreground">{post.author}</p>
                         <p className="font-body text-xs text-muted-foreground">{post.timestamp}</p>
@@ -241,7 +313,7 @@ export default function Community() {
                       <Heart size={16} fill={likedPosts.includes(post.id) ? "currentColor" : "none"} />
                       {post.likes + (likedPosts.includes(post.id) ? 1 : 0)}
                     </button>
-                    <button className="flex items-center gap-2 font-body text-sm text-muted-foreground hover:text-foreground transition">
+                    <button onClick={() => handleAuthAction(() => console.log("Comment clicked"))} className="flex items-center gap-2 font-body text-sm text-muted-foreground hover:text-foreground transition">
                       <MessageSquare size={16} />
                       {post.comments}
                     </button>
@@ -263,11 +335,6 @@ export default function Community() {
                   {/* Header */}
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <img
-                        src={review.avatar || "/placeholder.svg"}
-                        alt={review.author}
-                        className="w-10 h-10 rounded-full bg-muted"
-                      />
                       <div>
                         <p className="font-display font-semibold text-foreground">{review.author}</p>
                         <p className="font-body text-xs text-muted-foreground">{review.timestamp}</p>

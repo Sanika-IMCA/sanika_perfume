@@ -111,12 +111,7 @@ export default function Profile() {
                 >
                   Wishlist
                 </Link>
-                <Link
-                  href="/profile/settings"
-                  className="block px-4 py-2 text-foreground hover:bg-muted rounded-lg font-body text-sm transition"
-                >
-                  Settings
-                </Link>
+
                 <button
                   onClick={handleLogout}
                   className="w-full px-4 py-2 text-destructive hover:bg-destructive/10 rounded-lg font-body text-sm transition flex items-center gap-2"

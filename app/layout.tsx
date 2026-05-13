@@ -31,6 +31,7 @@ export const metadata: Metadata = {
 }
 
 import { CartProvider } from "@/components/cart-provider"
+import { WishlistProvider } from "@/components/wishlist-provider"
 
 export default function RootLayout({
   children,
@@ -40,10 +41,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${playfairDisplay.variable} ${lora.variable} font-body antialiased`}>
-        <CartProvider>
-          {children}
-          <Analytics />
-        </CartProvider>
+        <WishlistProvider>
+          <CartProvider>
+            {children}
+            <Analytics />
+          </CartProvider>
+        </WishlistProvider>
       </body>
     </html>
   )
