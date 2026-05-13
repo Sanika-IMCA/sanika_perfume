@@ -4,9 +4,7 @@ import type { NextRequest } from 'next/server'
 export function middleware(request: NextRequest) {
   const session = request.cookies.get('session')
 
-  const isProtectedPath = request.nextUrl.pathname.startsWith('/shop') || 
-                          request.nextUrl.pathname.startsWith('/cart') || 
-                          request.nextUrl.pathname.startsWith('/community')
+  const isProtectedPath = request.nextUrl.pathname.startsWith('/profile')
 
   if (!session && isProtectedPath) {
     return NextResponse.redirect(new URL('/auth/login', request.url))
@@ -16,5 +14,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/shop/:path*', '/shop', '/cart/:path*', '/cart', '/community/:path*', '/community'],
+  matcher: ['/profile/:path*', '/profile'],
 }
