@@ -30,56 +30,7 @@ interface Review {
   timestamp: string
 }
 
-const communityPosts: Post[] = [
-  {
-    id: 1,
-    author: "Ishani Verma",
-    title: "My Review: Midnight Elegance - A Game Changer!",
-    content:
-      "I've been wearing Midnight Elegance for two weeks now and I'm completely obsessed. The vanilla and musk blend beautifully and lasts all day. Highly recommend for anyone who loves warm, sophisticated scents!",
-    category: "Reviews",
-    likes: 234,
-    comments: 18,
-    timestamp: "2 days ago",
-    liked: false,
-  },
-  {
-    id: 2,
-    author: "Aarav Sharma",
-    title: "Question: Best fragrance for first date?",
-    content:
-      "Planning a first date and want to make a good impression. I prefer fresh scents but not too overpowering. Any recommendations from the A24 collection?",
-    category: "Discussion",
-    likes: 156,
-    comments: 42,
-    timestamp: "3 days ago",
-    liked: false,
-  },
-  {
-    id: 3,
-    author: "Priya Patel",
-    title: "Fragrance Layering Tips & Tricks",
-    content:
-      "Just discovered the art of fragrance layering! Combining Ocean Breeze with a light body lotion creates an amazing effect. Has anyone else tried this technique?",
-    category: "Tips",
-    likes: 189,
-    comments: 25,
-    timestamp: "1 week ago",
-    liked: false,
-  },
-  {
-    id: 4,
-    author: "Rohan Mehta",
-    title: "Collection Update: Rose Garden is now my go-to!",
-    content:
-      "After years of trying different brands, I finally found my signature scent. RATI from A24 has everything - elegance, longevity, and a unique character. Worth every penny!",
-    category: "Reviews",
-    likes: 267,
-    comments: 31,
-    timestamp: "5 days ago",
-    liked: false,
-  },
-]
+// removed dummy communityPosts
 
 const topReviews: Review[] = [
   {
@@ -115,7 +66,7 @@ const topReviews: Review[] = [
 ]
 
 export default function Community() {
-  const [posts, setPosts] = useState<Post[]>(communityPosts)
+  const [posts, setPosts] = useState<any[]>([])
   const [likedPosts, setLikedPosts] = useState<number[]>([])
   const [activeTab, setActiveTab] = useState<"posts" | "reviews">("posts")
   const [user, setUser] = useState<any>(null)
@@ -123,6 +74,18 @@ export default function Community() {
   const [newPostTitle, setNewPostTitle] = useState("")
   const [newPostContent, setNewPostContent] = useState("")
   const router = useRouter()
+
+  const fetchPosts = async () => {
+    try {
+      const res = await fetch('/api/community')
+      if (res.ok) {
+        const data = await res.json()
+        setPosts(data)
+      }
+    } catch (e) {
+      console.error("Failed to fetch posts", e)
+    }
+  }
 
   useEffect(() => {
     async function checkUser() {
@@ -135,6 +98,7 @@ export default function Community() {
       }
     }
     checkUser()
+    fetchPosts()
   }, [])
 
   const handleAuthAction = (action: () => void) => {
@@ -156,26 +120,31 @@ export default function Community() {
     })
   }
 
-  const handleCreatePost = (e: React.FormEvent) => {
+  const handleCreatePost = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!newPostTitle || !newPostContent) return
 
-    const newPost: Post = {
-      id: Date.now(),
-      author: user?.full_name || "Anonymous User",
-      title: newPostTitle,
-      content: newPostContent,
-      category: "Discussion",
-      likes: 0,
-      comments: 0,
-      timestamp: "Just now",
-      liked: false,
-    }
+    try {
+      const res = await fetch('/api/community', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          author: user?.full_name || "Anonymous User",
+          title: newPostTitle,
+          content: newPostContent,
+          category: "Discussion"
+        })
+      })
 
-    setPosts([newPost, ...posts])
-    setNewPostTitle("")
-    setNewPostContent("")
-    setShowNewPostForm(false)
+      if (res.ok) {
+        setNewPostTitle("")
+        setNewPostContent("")
+        setShowNewPostForm(false)
+        fetchPosts()
+      }
+    } catch (e) {
+      console.error("Failed to create post", e)
+    }
   }
 
   return (
@@ -279,9 +248,11 @@ export default function Community() {
           {/* Content */}
           {activeTab === "posts" ? (
             <div className="space-y-6">
-              {posts.map((post) => (
+              {posts.length === 0 ? (
+                <div className="text-center py-12 text-muted-foreground font-body">No posts yet. Be the first to start a discussion!</div>
+              ) : posts.map((post) => (
                 <div
-                  key={post.id}
+                  key={post._id}
                   className="p-6 bg-card border border-border rounded-lg hover:border-accent/50 transition"
                 >
                   {/* Header */}
@@ -289,7 +260,7 @@ export default function Community() {
                     <div className="flex items-center gap-3">
                       <div>
                         <p className="font-display font-semibold text-foreground">{post.author}</p>
-                        <p className="font-body text-xs text-muted-foreground">{post.timestamp}</p>
+                        <p className="font-body text-xs text-muted-foreground">{new Date(post.createdAt).toLocaleDateString()}</p>
                       </div>
                     </div>
                     <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-xs font-body font-semibold">
@@ -304,14 +275,14 @@ export default function Community() {
                   {/* Footer */}
                   <div className="flex items-center gap-6 pt-4 border-t border-border">
                     <button
-                      onClick={() => toggleLike(post.id)}
-                      className={`flex items-center gap-2 font-body text-sm transition ${likedPosts.includes(post.id)
+                      onClick={() => toggleLike(post._id)}
+                      className={`flex items-center gap-2 font-body text-sm transition ${likedPosts.includes(post._id)
                           ? "text-destructive"
                           : "text-muted-foreground hover:text-destructive"
                         }`}
                     >
-                      <Heart size={16} fill={likedPosts.includes(post.id) ? "currentColor" : "none"} />
-                      {post.likes + (likedPosts.includes(post.id) ? 1 : 0)}
+                      <Heart size={16} fill={likedPosts.includes(post._id) ? "currentColor" : "none"} />
+                      {post.likes + (likedPosts.includes(post._id) ? 1 : 0)}
                     </button>
                     <button onClick={() => handleAuthAction(() => console.log("Comment clicked"))} className="flex items-center gap-2 font-body text-sm text-muted-foreground hover:text-foreground transition">
                       <MessageSquare size={16} />

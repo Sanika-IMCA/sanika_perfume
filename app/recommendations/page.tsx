@@ -94,7 +94,7 @@ export default function Recommendations() {
                 <p className="font-body text-sm text-muted-foreground mb-2">{rec.notes}</p>
                 <p className="font-body text-xs text-accent mb-4">{rec.reason}</p>
                 <div className="flex justify-between items-center">
-                  <span className="font-display text-lg font-semibold text-accent">${rec.price}</span>
+                  <span className="font-display text-lg font-semibold text-accent">₹{rec.price}</span>
                   <button className="px-4 py-2 bg-primary text-primary-foreground rounded hover:opacity-90 transition text-sm font-body">
                     Add to Cart
                   </button>

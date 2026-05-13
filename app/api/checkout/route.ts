@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server"
 import crypto from 'crypto'
+import connectToDatabase from '@/lib/db'
+import Order from '@/models/Order'
 
 export async function POST(req: Request) {
   try {
@@ -24,6 +26,22 @@ export async function POST(req: Request) {
     const firstname = user?.full_name || "Guest"
     const email = user?.email || "guest@example.com"
     const phone = "9999999999" 
+
+    await connectToDatabase()
+    await Order.create({
+      email,
+      firstname,
+      items: items.map((i: any) => ({
+        id: i.id,
+        name: i.name,
+        price: i.price,
+        quantity: i.quantity || 1
+      })),
+      amount: Number(totalAmount),
+      txnid,
+      status: 'PENDING'
+    })
+ 
     
     const surl = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/checkout/success`
     const furl = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/checkout/cancel`

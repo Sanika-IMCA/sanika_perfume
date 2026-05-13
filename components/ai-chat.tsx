@@ -38,7 +38,7 @@ export default function AIChat() {
       return "I'd love to help! Are you looking for something floral, fresh, or warm and exotic? Tell me more about your preferences!"
     }
     if (lowerMessage.includes("price")) {
-      return "Our fragrances range from $155-$210. All feature premium ingredients and beautiful packaging."
+      return "Our fragrances range from ₹155-₹210. All feature premium ingredients and beautiful packaging."
     }
     if (lowerMessage.includes("hi") || lowerMessage.includes("hello")) {
       return "Hi there! Welcome to A24. How can I help you today?"

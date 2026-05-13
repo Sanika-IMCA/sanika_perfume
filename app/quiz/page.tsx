@@ -50,9 +50,9 @@ const quizQuestions: QuizQuestion[] = [
     id: 4,
     question: "What's your budget range?",
     options: [
-      { text: "Under $160", value: "budget" },
-      { text: "$160 - $185", value: "mid" },
-      { text: "$185 - $210", value: "premium" },
+      { text: "Under ₹160", value: "budget" },
+      { text: "₹160 - ₹185", value: "mid" },
+      { text: "₹185 - ₹210", value: "premium" },
       { text: "Any", value: "any" },
     ],
   },
@@ -273,7 +273,7 @@ export default function Quiz() {
                             <h3 className="font-display text-xl font-semibold text-foreground">{rec.name}</h3>
                             <p className="font-body text-sm text-muted-foreground">{rec.notes}</p>
                           </div>
-                          <span className="font-display text-2xl font-bold text-accent">${rec.price}</span>
+                          <span className="font-display text-2xl font-bold text-accent">₹{rec.price}</span>
                         </div>
                         <p className="font-body text-sm text-muted-foreground mb-4">{rec.reason}</p>
                         <div className="flex items-center justify-between">

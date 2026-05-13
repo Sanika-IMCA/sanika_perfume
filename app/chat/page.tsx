@@ -54,7 +54,7 @@ export default function ChatPage() {
     }
 
     if (lowerMessage.includes("price") || lowerMessage.includes("cost")) {
-      return "Our fragrances range from $155 to $210. We believe in offering luxury at fair prices. All our bottles are crafted with premium ingredients and beautiful packaging. Would you like to know about any specific fragrance?"
+      return "Our fragrances range from ₹155 to ₹210. We believe in offering luxury at fair prices. All our bottles are crafted with premium ingredients and beautiful packaging. Would you like to know about any specific fragrance?"
     }
 
     if (lowerMessage.includes("how to use") || lowerMessage.includes("apply")) {
@@ -62,7 +62,7 @@ export default function ChatPage() {
     }
 
     if (lowerMessage.includes("shipping") || lowerMessage.includes("delivery")) {
-      return "We offer free shipping on orders over $300! Standard shipping takes 5-7 business days. We also offer express shipping for faster delivery. All packages are beautifully wrapped and ready as gifts."
+      return "We offer free shipping on orders over ₹300! Standard shipping takes 5-7 business days. We also offer express shipping for faster delivery. All packages are beautifully wrapped and ready as gifts."
     }
 
     if (lowerMessage.includes("return") || lowerMessage.includes("refund")) {
